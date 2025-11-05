@@ -479,7 +479,7 @@ root.geometry("420x400")
 root.config(bg="#F0FFF0")
 
 # Header Title
-tk.Label(root, text="💰 Smart Expense Tracker 💰", 
+tk.Label(root, text=" Expense Tracker ", 
          font=("Arial Rounded MT Bold", 16), bg="#2E7D32", fg="white", pady=10).pack(fill="x")
 
 # Entry Frame
@@ -781,9 +781,886 @@ root.mainloop()
 
 # root.mainloop()
 
+# import tkinter as tk
+# from tkinter import ttk
+# import random
+# import time
+# import matplotlib.pyplot as plt
+
+# # -----------------------------
+# # Sorting Algorithms
+# # -----------------------------
+# def bubble_sort(data, drawData, delay):
+#     n = len(data)
+#     for i in range(n):
+#         for j in range(0, n-i-1):
+#             if data[j] > data[j+1]:
+#                 data[j], data[j+1] = data[j+1], data[j]
+#             drawData(data, ['red' if x == j or x == j+1 else 'skyblue' for x in range(len(data))])
+#             time.sleep(delay)
+#     drawData(data, ['green' for x in range(len(data))])
+
+# def insertion_sort(data, drawData, delay):
+#     for i in range(1, len(data)):
+#         key = data[i]
+#         j = i - 1
+#         while j >= 0 and key < data[j]:
+#             data[j + 1] = data[j]
+#             j -= 1
+#             drawData(data, ['red' if x == j or x == i else 'skyblue' for x in range(len(data))])
+#             time.sleep(delay)
+#         data[j + 1] = key
+#     drawData(data, ['green' for x in range(len(data))])
+
+# # -----------------------------
+# # Main Functions
+# # -----------------------------
+# def drawData(data, colorArray):
+#     canvas.delete("all")
+#     c_height = 300
+#     c_width = 600
+#     x_width = c_width / (len(data) + 1)
+#     offset = 30
+#     spacing = 10
+#     normalizedData = [i / max(data) for i in data]
+
+#     for i, height in enumerate(normalizedData):
+#         x0 = i * x_width + offset + spacing
+#         y0 = c_height - height * 250
+#         x1 = (i + 1) * x_width + offset
+#         y1 = c_height
+#         canvas.create_rectangle(x0, y0, x1, y1, fill=colorArray[i])
+#         canvas.create_text(x0 + 2, y0, anchor=tk.SW, text=str(data[i]), font=("Arial", 8))
+
+#     root.update_idletasks()
+
+# def generate():
+#     global data
+#     data = [random.randint(10, 100) for _ in range(10)]
+# #     drawData(data, ['skyblue' for x in range(len(data))])
+
+# # def start_sort():
+# #     global data
+# #     if not data:
+# #         return
+
+# #     if algo_menu.get() == "Bubble Sort":
+# #         bubble_sort(data, drawData, speed_scale.get())
+# #     elif algo_menu.get() == "Insertion Sort":
+# #         insertion_sort(data, drawData, speed_scale.get())
+
+# # # -----------------------------
+# # # GUI Setup
+# # # -----------------------------
+# # root = tk.Tk()
+# # root.title("Sorting Algorithm Visualizer - MCA Project")
+# # root.maxsize(900, 600)
+# # root.config(bg="lightgray")
+
+# # algo_name = tk.StringVar()
+# # algo_menu = ttk.Combobox(root, textvariable=algo_name, values=['Bubble Sort', 'Insertion Sort'])
+# # algo_menu.current(0)
+# # algo_menu.grid(row=0, column=0, padx=5, pady=5)
+
+# # speed_scale = tk.DoubleVar()
+# # ttk.Scale(root, from_=0.01, to=0.3, length=200, orient='horizontal', variable=speed_scale).grid(row=0, column=1, padx=5, pady=5)
+
+# # tk.Button(root, text="Generate Data", command=generate, bg="skyblue").grid(row=0, column=2, padx=5, pady=5)
+# # tk.Button(root, text="Start Sorting", command=start_sort, bg="lightgreen").grid(row=0, column=3, padx=5, pady=5)
+
+# # canvas = tk.Canvas(root, width=600, height=300, bg="white")
+# # canvas.grid(row=1, column=0, columnspan=4, padx=10, pady=10)
+
+# # root.mainloop()
+
+# import tkinter as tk
+# from tkinter import ttk, messagebox
+# import heapq
+
+# # ----------------------------
+# # Dijkstra’s Algorithm Function
+# # ----------------------------
+# def dijkstra(graph, start):
+#     distances = {node: float('inf') for node in graph}
+#     distances[start] = 0
+#     pq = [(0, start)]
+
+#     while pq:
+#         current_distance, current_node = heapq.heappop(pq)
+
+#         if current_distance > distances[current_node]:
+#             continue
+
+#         for neighbor, weight in graph[current_node].items():
+#             distance = current_distance + weight
+#             if distance < distances[neighbor]:
+#                 distances[neighbor] = distance
+#                 heapq.heappush(pq, (distance, neighbor))
+
+#     return distances
+
+# # ----------------------------
+# # GUI Functions
+# # ----------------------------
+# def find_shortest_path():
+#     start = start_city.get()
+#     if start == "":
+#         messagebox.showwarning("Warning", "Please select a start city!")
+#         return
+#     distances = dijkstra(graph, start)
+#     result_text = f"Shortest Distances from City {start}:\n\n"
+#     for city, dist in distances.items():
+#         result_text += f"{start} ➜ {city} : {dist} units\n"
+#     result_label.config(text=result_text)
+
+# # ----------------------------
+# # Example Graph (Cities)
+# # ----------------------------
+# graph = {
+#     'A': {'B': 4, 'C': 2},
+#     'B': {'A': 4, 'C': 5, 'D': 10},
+#     'C': {'A': 2, 'B': 5, 'D': 3, 'E': 4},
+#     'D': {'B': 10, 'C': 3, 'E': 1},
+#     'E': {'C': 4, 'D': 1}
+# }
+
+# # ----------------------------
+# # Tkinter GUI
+# # ----------------------------
+# root = tk.Tk()
+# root.title("Shortest Path Finder (Dijkstra’s Algorithm)")
+# root.geometry("500x450")
+# root.config(bg="#F0F8FF")
+
+# tk.Label(root, text="Shortest Path Finder", font=("Arial", 18, "bold"), bg="#F0F8FF", fg="#003366").pack(pady=10)
+
+# frame = tk.Frame(root, bg="#F0F8FF")
+# frame.pack(pady=10)
+
+# tk.Label(frame, text="Select Start City:", font=("Arial", 12), bg="#F0F8FF").grid(row=0, column=0, padx=10, pady=5)
+# start_city = ttk.Combobox(frame, values=list(graph.keys()), font=("Arial", 12), width=5)
+# start_city.grid(row=0, column=1, padx=10, pady=5)
+
+# tk.Button(root, text="Find Shortest Path", command=find_shortest_path, bg="#4682B4", fg="white",
+#           font=("Arial", 12, "bold"), relief="raised", padx=10, pady=5).pack(pady=10)
+
+# result_label = tk.Label(root, text="", font=("Consolas", 12), bg="white", justify="left",
+#                         anchor="nw", relief="sunken", width=45, height=10)
+# result_label.pack(pady=10)
+
+# tk.Label(root, text="(Uses Dijkstra’s Greedy Algorithm)", font=("Arial", 10, "italic"), bg="#F0F8FF", fg="gray").pack(pady=5)
+
+# root.mainloop()
 
 
 
+# import tkinter as tk
+# import random
+# import time
+
+# root = tk.Tk()
+# root.title("Sorting Visualizer (DAA Project)")
+# root.config(bg="white")
+
+# canvas = tk.Canvas(root, width=600, height=300, bg="white")
+# canvas.pack(pady=20)
+
+# # Generate random data
+# data = [random.randint(10, 100) for _ in range(20)]
+
+# # Draw bars
+# def draw_data(data, color_array):
+#     canvas.delete("all")
+#     c_height = 300
+#     c_width = 600
+#     x_width = c_width / (len(data) + 1)
+#     offset = 10
+#     spacing = 5
+#     normalized_data = [i / max(data) for i in data]
+
+#     for i, height in enumerate(normalized_data):
+#         x0 = i * x_width + offset + spacing
+#         y0 = c_height - height * 250
+#         x1 = (i + 1) * x_width + offset
+#         y1 = c_height
+#         canvas.create_rectangle(x0, y0, x1, y1, fill=color_array[i])
+#     root.update_idletasks()
+
+# # Bubble Sort Algorithm
+# def bubble_sort():
+#     for i in range(len(data) - 1):
+#         for j in range(len(data) - i - 1):
+#             if data[j] > data[j + 1]:
+#                 data[j], data[j + 1] = data[j + 1], data[j]
+#             draw_data(data, ["skyblue" if x != j and x != j+1 else "orange" for x in range(len(data))])
+#             time.sleep(0.1)
+#     draw_data(data, ["lightgreen" for _ in range(len(data))])
+
+# # Buttons
+# btn_frame = tk.Frame(root, bg="white")
+# btn_frame.pack(pady=10)
+
+# generate_btn = tk.Button(btn_frame, text="Generate New Data", command=lambda: regenerate(), bg="gray", fg="white", font=("Arial", 12))
+# generate_btn.grid(row=0, column=0, padx=10)
+
+# sort_btn = tk.Button(btn_frame, text="Start Bubble Sort", command=bubble_sort, bg="steelblue", fg="white", font=("Arial", 12))
+# sort_btn.grid(row=0, column=1, padx=10)
+
+# def regenerate():
+#     global data
+#     data = [random.randint(10, 100) for _ in range(20)]
+#     draw_data(data, ["skyblue" for _ in range(len(data))])
+
+# draw_data(data, ["skyblue" for _ in range(len(data))])
+# root.mainloop()
 
 
-  
+# =====================================================================
+# Project Title: Smart Path Finder using Dijkstra’s Algorithm
+# Course: MCA 1st Year
+# Student Name: Monika Agarwal
+# UID: 25MCC20032
+# Guided By: Ms. Deepali
+# =====================================================================
+
+# import heapq
+# import networkx as nx
+# import matplotlib.pyplot as plt
+
+# # -------------------------------
+# # Function: Dijkstra's Algorithm
+# # -------------------------------
+# def dijkstra(graph, start):
+#     distances = {node: float('inf') for node in graph}
+#     distances[start] = 0
+#     pq = [(0, start)]  # Priority queue: (distance, node)
+
+#     while pq:
+#         current_distance, current_node = heapq.heappop(pq)
+
+#         # If we already found a shorter path, skip
+#         if current_distance > distances[current_node]:
+#             continue
+
+#         for neighbor, weight in graph[current_node].items():
+#             distance = current_distance + weight
+
+#             # Update if a shorter path is found
+#             if distance < distances[neighbor]:
+#                 distances[neighbor] = distance
+#                 heapq.heappush(pq, (distance, neighbor))
+
+#     return distances
+
+# # --------------------------------
+# # Function: Display Graph visually
+# # --------------------------------
+# def display_graph(graph, distances, start):
+#     G = nx.Graph()
+
+#     # Add edges
+#     for node in graph:
+#         for neighbor, weight in graph[node].items():
+#             G.add_edge(node, neighbor, weight=weight)
+
+#     pos = nx.spring_layout(G, seed=42)
+#     labels = nx.get_edge_attributes(G, 'weight')
+
+#     plt.figure(figsize=(7, 5))
+#     nx.draw(G, pos, with_labels=True, node_color="skyblue",
+#             node_size=2000, font_size=12, font_weight='bold', edge_color="gray")
+#     nx.draw_networkx_edge_labels(G, pos, edge_labels=labels)
+
+#     plt.title(f"Graph Visualization - Starting Node: {start}", fontsize=14, fontweight='bold')
+#     plt.show()
+
+# # -------------------------------
+# # Main Program Execution
+# # -------------------------------
+# if __name__ == "__main__":
+#     print("===== SMART PATH FINDER USING DIJKSTRA'S ALGORITHM =====\n")
+
+#     # Example graph representation
+#     graph = {
+#         'A': {'B': 4, 'C': 2},
+#         'B': {'A': 4, 'C': 1, 'D': 5},
+#         'C': {'A': 2, 'B': 1, 'D': 8, 'E': 10},
+#         'D': {'B': 5, 'C': 8, 'E': 2, 'Z': 6},
+#         'E': {'C': 10, 'D': 2, 'Z': 3},
+#         'Z': {'D': 6, 'E': 3}
+#     }
+
+#     print("Available Nodes:", ', '.join(graph.keys()))
+#     start_node = input("Enter the starting node: ").strip().upper()
+
+#     if start_node not in graph:
+#         print("Invalid node! Please restart and choose a valid node.")
+#     else:
+#         distances = dijkstra(graph, start_node)
+
+#         print(f"\nShortest distances from node {start_node}:")
+#         for node, distance in distances.items():
+#             print(f" → {start_node} → {node}: {distance}")
+
+#         # Visualize the graph
+#         display_graph(graph, distances, start_node)
+
+#         print("\n✅ Dijkstra’s Algorithm executed successfully!")
+#         print("✅ Visualization displayed using NetworkX & Matplotlib.")
+
+
+  # =====================================================================
+# Project Title : Smart Path Finder using Dijkstra’s Algorithm
+# Course        : MCA 1st Year
+# Student Name  : Monika Agarwal
+# UID           : 25MCC20032
+# Guided By     : Ms. Deepali
+# =====================================================================
+
+# import heapq
+# import networkx as nx
+# import matplotlib.pyplot as plt
+
+# # ---------------------------------------------------------------------
+# # Function: Dijkstra's Algorithm Implementation
+# # ---------------------------------------------------------------------
+# def dijkstra(graph, start):
+#     # Initialize all distances as infinity
+#     distances = {node: float('inf') for node in graph}
+#     distances[start] = 0  # Distance to start node is 0
+
+#     # Priority queue to fetch the node with the smallest distance
+#     pq = [(0, start)]  # (distance, node)
+
+#     while pq:
+#         current_distance, current_node = heapq.heappop(pq)
+
+#         # Skip if we've already found a shorter path before
+#         if current_distance > distances[current_node]:
+#             continue
+
+#         # Explore all connected neighbors
+#         for neighbor, weight in graph[current_node].items():
+#             distance = current_distance + weight
+
+#             # Update if a shorter path is found
+#             if distance < distances[neighbor]:
+#                 distances[neighbor] = distance
+#                 heapq.heappush(pq, (distance, neighbor))
+
+#     return distances
+
+
+# # ---------------------------------------------------------------------
+# # Function: Display Graph visually using NetworkX
+# # ---------------------------------------------------------------------
+# def display_graph(graph, start, distances):
+#     G = nx.Graph()
+
+#     # Add weighted edges
+#     for node in graph:
+#         for neighbor, weight in graph[node].items():
+#             G.add_edge(node, neighbor, weight=weight)
+
+#     pos = nx.spring_layout(G, seed=42)
+#     edge_labels = nx.get_edge_attributes(G, 'weight')
+
+#     # Draw graph nodes and edges
+#     plt.figure(figsize=(8, 6))
+#     nx.draw(
+#         G, pos, with_labels=True, node_color="#7FB3D5",
+#         node_size=2000, font_size=12, font_weight='bold', edge_color="#566573"
+#     )
+#     nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels, font_color='red')
+
+#     plt.title(f"Graph Visualization (Start Node: {start})", fontsize=14, fontweight='bold')
+#     plt.show()
+
+
+# # ---------------------------------------------------------------------
+# # Function: Nicely formatted output display
+# # ---------------------------------------------------------------------
+# def display_output(distances, start):
+#     print("\n" + "="*70)
+#     print(f"📍 SHORTEST DISTANCE FROM NODE {start}")
+#     print("="*70)
+#     print(f"{'Node':<10}{'Distance from Source':>25}")
+#     print("-"*40)
+#     for node, distance in distances.items():
+#         print(f"{node:<10}{distance:>25}")
+#     print("="*70)
+#     print("✅ Dijkstra’s Algorithm executed successfully!\n")
+
+
+# # ---------------------------------------------------------------------
+# # Main Program
+# # ---------------------------------------------------------------------
+# if __name__ == "__main__":
+#     print("\n🔹 SMART PATH FINDER USING DIJKSTRA’S ALGORITHM 🔹\n")
+
+#     # Graph definition (Adjacency list representation)
+#     graph = {
+#         'A': {'B': 4, 'C': 2},
+#         'B': {'A': 4, 'C': 1, 'D': 5},
+#         'C': {'A': 2, 'B': 1, 'D': 8, 'E': 10},
+#         'D': {'B': 5, 'C': 8, 'E': 2, 'Z': 6},
+#         'E': {'C': 10, 'D': 2, 'Z': 3},
+#         'Z': {'D': 6, 'E': 3}
+#     }
+
+#     print("Available Nodes:", ", ".join(graph.keys()))
+#     start_node = input("Enter the starting node: ").strip().upper()
+
+#     if start_node not in graph:
+#         print("❌ Invalid node! Please restart and choose from:", list(graph.keys()))
+#     else:
+#         # Run Dijkstra
+#         distances = dijkstra(graph, start_node)
+
+#         # Display results
+#         display_output(distances, start_node)
+
+#         # Visualize the graph
+#         display_graph(graph, start_node, distances)
+
+# =====================================================================
+# Project Title : Smart Path Finder using Dijkstra’s Algorithm
+# Course        : MCA 1st Year
+# Student Name  : Monika Agarwal
+# UID           : 25MCC20032
+# Guided By     : Ms. Deepali
+# =====================================================================
+
+# import heapq
+# import networkx as nx
+# import matplotlib.pyplot as plt
+
+# # ---------------------------------------------------------------------
+# # Function: Dijkstra's Algorithm Implementation
+# # ---------------------------------------------------------------------
+# def dijkstra(graph, start):
+#     # Initialize all distances and shortest paths
+#     distances = {node: float('inf') for node in graph}
+#     previous_nodes = {node: None for node in graph}
+#     distances[start] = 0
+
+#     # Priority queue (min-heap)
+#     pq = [(0, start)]
+
+#     while pq:
+#         current_distance, current_node = heapq.heappop(pq)
+
+#         # Skip outdated paths
+#         if current_distance > distances[current_node]:
+#             continue
+
+#         for neighbor, weight in graph[current_node].items():
+#             distance = current_distance + weight
+
+#             if distance < distances[neighbor]:
+#                 distances[neighbor] = distance
+#                 previous_nodes[neighbor] = current_node
+#                 heapq.heappush(pq, (distance, neighbor))
+
+#     return distances, previous_nodes
+
+
+# # ---------------------------------------------------------------------
+# # Function: Reconstruct the shortest path to a given target node
+# # ---------------------------------------------------------------------
+# def get_path(previous_nodes, start, target):
+#     path = []
+#     current = target
+#     while current is not None:
+#         path.insert(0, current)
+#         current = previous_nodes[current]
+#     if path[0] == start:
+#         return " → ".join(path)
+#     else:
+#         return "No path found"
+
+
+# # ---------------------------------------------------------------------
+# # Function: Display Graph visually using NetworkX
+# # ---------------------------------------------------------------------
+# def display_graph(graph, start):
+#     G = nx.Graph()
+#     for node in graph:
+#         for neighbor, weight in graph[node].items():
+#             G.add_edge(node, neighbor, weight=weight)
+
+#     pos = nx.spring_layout(G, seed=42)
+#     edge_labels = nx.get_edge_attributes(G, 'weight')
+
+#     plt.figure(figsize=(8, 6))
+#     nx.draw(G, pos, with_labels=True,
+#             node_color="#82E0AA", node_size=2000,
+#             font_size=12, font_weight='bold',
+#             edge_color="#616A6B")
+#     nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels, font_color='red')
+
+#     plt.title(f"Graph Visualization (Start Node: {start})", fontsize=14, fontweight='bold')
+#     plt.show()
+
+
+# # ---------------------------------------------------------------------
+# # Function: Nicely formatted console output
+# # ---------------------------------------------------------------------
+# def display_output(distances, previous_nodes, start):
+#     print("\n" + "="*70)
+#     print(f"📍 SHORTEST DISTANCES FROM SOURCE NODE '{start}'")
+#     print("="*70)
+#     print(f"{'Target Node':<15}{'Distance':<15}{'Shortest Path'}")
+#     print("-"*70)
+
+#     for node in distances:
+#         path = get_path(previous_nodes, start, node)
+#         print(f"{node:<15}{distances[node]:<15}{path}")
+
+#     print("="*70)
+#     print("✅ Algorithm executed successfully!\n")
+
+
+# # ---------------------------------------------------------------------
+# # Main Program
+# # ---------------------------------------------------------------------
+# if __name__ == "__main__":
+#     print("\n🔹 SMART PATH FINDER USING DIJKSTRA’S ALGORITHM 🔹\n")
+
+#     # Example weighted graph
+#     graph = {
+#         'A': {'B': 4, 'C': 2},
+#         'B': {'A': 4, 'C': 1, 'D': 5},
+#         'C': {'A': 2, 'B': 1, 'D': 8, 'E': 10},
+#         'D': {'B': 5, 'C': 8, 'E': 2, 'Z': 6},
+#         'E': {'C': 10, 'D': 2, 'Z': 3},
+#         'Z': {'D': 6, 'E': 3}
+#     }
+
+#     print("Available Nodes:", ", ".join(graph.keys()))
+#     start_node = input("Enter the starting node: ").strip().upper()
+
+#     if start_node not in graph:
+#         print("❌ Invalid node! Please restart and choose from:", list(graph.keys()))
+#     else:
+#         distances, previous_nodes = dijkstra(graph, start_node)
+#         display_output(distances, previous_nodes, start_node)
+#         display_graph(graph, start_node)
+
+# =====================================================================
+# Project Title : Smart Path Finder using Dijkstra’s Algorithm
+# Course        : MCA 1st Year
+# Student Name  : Monika Agarwal
+# UID           : 25MCC20032
+# Guided By     : Ms. Deepali
+# # =====================================================================
+
+# import heapq
+# import networkx as nx
+# import matplotlib.pyplot as plt
+
+# # ---------------------------------------------------------------------
+# # Function: Dijkstra's Algorithm Implementation
+# # ---------------------------------------------------------------------
+# def dijkstra(graph, start):
+#     # Initialize all distances and shortest paths
+#     distances = {node: float('inf') for node in graph}
+#     previous_nodes = {node: None for node in graph}
+#     distances[start] = 0
+
+#     # Priority queue (min-heap)
+#     pq = [(0, start)]
+
+#     while pq:
+#         current_distance, current_node = heapq.heappop(pq)
+
+#         # Skip outdated paths
+#         if current_distance > distances[current_node]:
+#             continue
+
+#         for neighbor, weight in graph[current_node].items():
+#             distance = current_distance + weight
+
+#             if distance < distances[neighbor]:
+#                 distances[neighbor] = distance
+#                 previous_nodes[neighbor] = current_node
+#                 heapq.heappush(pq, (distance, neighbor))
+
+#     return distances, previous_nodes
+
+
+# # ---------------------------------------------------------------------
+# # Function: Reconstruct the shortest path to a given target node
+# # ---------------------------------------------------------------------
+# def get_path(previous_nodes, start, target):
+#     path = []
+#     current = target
+#     while current is not None:
+#         path.insert(0, current)
+#         current = previous_nodes[current]
+#     if path[0] == start:
+#         return " → ".join(path)
+#     else:
+#         return "No path found"
+
+
+# # ---------------------------------------------------------------------
+# # Function: Display Graph visually using NetworkX
+# # ---------------------------------------------------------------------
+# def display_graph(graph, start):
+#     G = nx.Graph()
+#     for node in graph:
+#         for neighbor, weight in graph[node].items():
+#             G.add_edge(node, neighbor, weight=weight)
+
+#     pos = nx.spring_layout(G, seed=42)
+#     edge_labels = nx.get_edge_attributes(G, 'weight')
+
+#     plt.figure(figsize=(8, 6))
+#     nx.draw(G, pos, with_labels=True,
+#             node_color="#82E0AA", node_size=2000,
+#             font_size=12, font_weight='bold',
+#             edge_color="#616A6B")
+#     nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels, font_color='red')
+
+#     plt.title(f"Graph Visualization (Start Node: {start})", fontsize=14, fontweight='bold')
+#     plt.show()
+
+
+# # ---------------------------------------------------------------------
+# # Function: Nicely formatted console output
+# # ---------------------------------------------------------------------
+# def display_output(distances, previous_nodes, start):
+#     print("\n" + "="*70)
+#     print(f"📍 SHORTEST DISTANCES FROM SOURCE NODE '{start}'")
+#     print("="*70)
+#     print(f"{'Target Node':<15}{'Distance':<15}{'Shortest Path'}")
+#     print("-"*70)
+
+#     for node in distances:
+#         path = get_path(previous_nodes, start, node)
+#         print(f"{node:<15}{distances[node]:<15}{path}")
+
+#     print("="*70)
+#     print("✅ Algorithm executed successfully!\n")
+
+
+# # ---------------------------------------------------------------------
+# # Main Program
+# # ---------------------------------------------------------------------
+# if __name__ == "__main__":
+#     print("\n🔹 SMART PATH FINDER USING DIJKSTRA’S ALGORITHM 🔹\n")
+
+#     # Example weighted graph
+#     graph = {
+#         'A': {'B': 4, 'C': 2},
+#         'B': {'A': 4, 'C': 1, 'D': 5},
+#         'C': {'A': 2, 'B': 1, 'D': 8, 'E': 10},
+#         'D': {'B': 5, 'C': 8, 'E': 2, 'Z': 6},
+#         'E': {'C': 10, 'D': 2, 'Z': 3},
+#         'Z': {'D': 6, 'E': 3}
+#     }
+
+#     print("Available Nodes:", ", ".join(graph.keys()))
+#     start_node = input("Enter the starting node: ").strip().upper()
+
+#     if start_node not in graph:
+#         print("❌ Invalid node! Please restart and choose from:", list(graph.keys()))
+#     else:
+#         distances, previous_nodes = dijkstra(graph, start_node)
+#         display_output(distances, previous_nodes, start_node)
+#         display_graph(graph, start_node)
+
+
+# Simple Dijkstra's Algorithm in Python
+
+# graph = {
+#     'A': {'B': 1, 'C': 4},
+#     'B': {'C': 2, 'D': 5},
+#     'C': {'D': 1},
+#     'D': {}
+# }
+
+# start = 'A'
+# unvisited = list(graph.keys())
+# distance = {node: float('inf') for node in graph}
+# distance[start] = 0
+
+# while unvisited:
+#     # Find unvisited node with the smallest distance
+#     min_node = None
+#     for node in unvisited:
+#         if min_node is None or distance[node] < distance[min_node]:
+#             min_node = node
+
+#     # Update distances to neighboring nodes
+#     for neighbor, weight in graph[min_node].items():
+#         new_distance = distance[min_node] + weight
+#         if new_distance < distance[neighbor]:
+#             distance[neighbor] = new_distance
+
+#     # Mark node as visited
+#     unvisited.remove(min_node)
+
+# # Print the result
+# print("Shortest distances from node", start)
+# for node in distance:
+#     print(node, ":", distance[node])
+
+
+# Dijkstra's Algorithm (very simple version)
+
+# graph = {
+#     'A': {'B': 1, 'C': 4},
+#     'B': {'C': 2, 'D': 5},
+#     'C': {'D': 1},
+#     'D': {}
+# }
+
+# start = 'A'
+# visited = []
+# distance = {node: float('inf') for node in graph}
+# distance[start] = 0
+
+# while len(visited) < len(graph):
+#     # find unvisited node with smallest distance
+#     min_node = None
+#     for node in graph:
+#         if node not in visited:
+#             if min_node is None or distance[node] < distance[min_node]:
+#                 min_node = node
+
+#     # update distances for neighbors
+#     for neighbor, weight in graph[min_node].items():
+#         if distance[min_node] + weight < distance[neighbor]:
+#             distance[neighbor] = distance[min_node] + weight
+
+#     visited.append(min_node)
+
+# # print results
+# print("Shortest distances from", start)
+# for node in distance:
+#     print(node, ":", distance[node])
+
+# # Warshall's Algorithm to find Transitive Closure of a Directed Graph
+
+# # Adjacency matrix representation of the graph
+# graph = [
+#     [1, 1, 0, 0],
+#     [0, 1, 1, 0],
+#     [0, 0, 1, 1],
+#     [0, 0, 0, 1]
+# ]
+
+# n = len(graph)
+
+# # Warshall's Algorithm
+# for k in range(n):
+#     for i in range(n):
+#         for j in range(n):
+#             graph[i][j] = graph[i][j] or (graph[i][k] and graph[k][j])
+
+# # Print Transitive Closure
+# print("Transitive Closure of the given graph:")
+# for row in graph:
+#     print(row)
+ 
+
+# import tkinter as tk
+
+# running = False
+# count = 0
+
+# def process():
+#     global count
+#     if running:
+#         count += 1
+#         label.config(text=f"Process running... Count: {count}")
+#         root.after(1000, process)  # run again after 1 second
+
+# def start():
+#     global running
+#     if not running:
+#         running = True
+#         label.config(text="Process started...")
+#         process()
+
+# def stop():
+#     global running
+#     running = False
+#     label.config(text="Process stopped.")
+
+# # --- GUI setup ---
+# root = tk.Tk()
+# root.title("Process Control")
+# root.geometry("300x200")
+
+# tk.Label(root, text="Simple Process Control", font=("Arial", 14, "bold")).pack(pady=10)
+
+# tk.Button(root, text="Start", command=start, bg="lightgreen", width=10).pack(pady=5)
+# tk.Button(root, text="Stop", command=stop, bg="tomato", width=10).pack(pady=5)
+
+# label = tk.Label(root, text="Process stopped.", font=("Arial", 12))
+# label.pack(pady=10)
+
+# root.mainloop()
+
+
+
+#BAR PLOT
+
+# import matplotlib.pyplot as plt
+
+# # Data
+# subjects = ['Math', 'Science', 'English', 'History', 'Art']
+# scores = [85, 90, 78, 88, 76]
+
+# # Create bar graph
+# plt.bar(subjects, scores, color='skyblue')
+
+# # Add labels and title
+# plt.xlabel('Subjects')
+# plt.ylabel('Scores')
+# plt.title('Student Performance in Different Subjects')
+
+# # Show the graph
+# plt.show()
+
+# PIE CHART
+
+# import matplotlib.pyplot as plt
+
+# # Data
+# activities = ['Sleep', 'Work', 'Exercise', 'Leisure', 'Others']
+# hours = [8, 9, 2, 3, 2]
+
+# # Create pie chart
+# plt.pie(hours, labels=activities, autopct='%1.1f%%', startangle=90, colors=['lightblue', 'lightgreen', 'pink', 'orange', 'violet'])
+
+# # Add title
+# plt.title('Daily Time Distribution')
+
+# # Display chart
+# plt.show()
+
+# import matplotlib.pyplot as plt
+# import numpy as np
+
+# # Data
+# x = np.linspace(-10, 10, 100)  # Generate 100 points between -10 and 10
+# y = x**2  # Compute y = x^2
+
+# # Plot
+# plt.plot(x, y, color='purple', linewidth=2)
+
+# # Add labels and title
+# plt.xlabel('X-axis')
+# plt.ylabel('Y-axis')
+# plt.title('Plot of y = x²')
+
+# # Add grid for better readability
+# plt.grid(True)
+
+# # Show the plot
+# plt.show()
+
